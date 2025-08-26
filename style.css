@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-text-color: #e5d9c9;
+    --card-text-color: #2c2a2a;
+    --background-darkest: #1a140f;
+    --background-dark: #3a2a1d;
+    --background-light: #a28c6f;
+    --accent-color: #c5a880;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --glow-color-white: rgba(255, 255, 255, 0.7);
+    --glow-color-grey: rgba(200, 200, 200, 0.5);
+}
+
+/* Keyframe Animations */
+@keyframes fall-loop {
+    0% { opacity: 0; transform: translateY(-50px); }
+    10% { opacity: 1; transform: translateY(0); }
+    90% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(50px); } /* Fall off screen */
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* General Body Styles */
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.8;
+    margin: 0;
+    padding: 0;
+    color: var(--primary-text-color);
+    background: linear-gradient(45deg, var(--background-darkest) 0%, var(--background-dark) 35%, var(--background-light) 100%);
+    background-attachment: fixed;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    display: flex; /* Use flexbox for centering content */
+    flex-direction: column;
+    align-items: center; /* Center horizontally */
+}
+
+/* Profile Picture (Removed) */
+.profile-picture-centered {
+    display: none; /* Ensure it's hidden if still present in HTML */
+}
+
+#main-heading {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--primary-text-color);
+    display: inline-block; /* To contain spans */
+}
+
+#main-heading span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(-50px);
+    animation: fall-loop 3s ease-out infinite; /* Base animation */
+}
+
+/* Staggered animation delays for each letter */
+#main-heading span:nth-child(1) { animation-delay: 0s; }
+#main-heading span:nth-child(2) { animation-delay: 0.1s; }
+#main-heading span:nth-child(3) { animation-delay: 0.2s; }
+#main-heading span:nth-child(4) { animation-delay: 0.3s; }
+#main-heading span:nth-child(5) { animation-delay: 0.4s; } /* Space */
+#main-heading span:nth-child(6) { animation-delay: 0.5s; }
+#main-heading span:nth-child(7) { animation-delay: 0.6s; }
+#main-heading span:nth-child(8) { animation-delay: 0.7s; }
+#main-heading span:nth-child(9) { animation-delay: 0.8s; }
+#main-heading span:nth-child(10) { animation-delay: 0.9s; } /* Space */
+#main-heading span:nth-child(11) { animation-delay: 1.0s; }
+#main-heading span:nth-child(12) { animation-delay: 1.1s; }
+#main-heading span:nth-child(13) { animation-delay: 1.2s; }
+#main-heading span:nth-child(14) { animation-delay: 1.3s; }
+#main-heading span:nth-child(15) { animation-delay: 1.4s; }
+#main-heading span:nth-child(16) { animation-delay: 1.5s; }
+#main-heading span:nth-child(17) { animation-delay: 1.6s; }
+#main-heading span:nth-child(18) { animation-delay: 1.7s; }
+#main-heading span:nth-child(19) { animation-delay: 1.8s; }
+#main-heading span:nth-child(20) { animation-delay: 1.9s; }
+
+header p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--primary-text-color);
+}
+
+/* Main Content Area */
+.container {
+    max-width: 700px;
+    margin: 1rem auto;
+    padding: 1rem;
+}
+
+.main-content {
+    background: linear-gradient(145deg, #e5e5e5, #d5d5d5);
+    color: var(--card-text-color);
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2), 
+                0 0 12px var(--glow-color-white), 
+                0 0 18px var(--glow-color-grey);
+    transition: all 0.3s ease;
+    position: relative; /* For background pattern */
+    background-image: 
+        linear-gradient(145deg, #e5e5e5, #d5d5d5), /* Main gradient */
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 2px, transparent 2px, transparent 4px); /* Subtle pattern */
+    background-size: 100% 100%, 10px 10px;
+}
+
+.main-content:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3), 
+                0 0 20px var(--glow-color-white), 
+                0 0 30px var(--glow-color-grey);
+}
+
+.main-content h2 {
+    color: var(--card-text-color);
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.main-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.main-content li {
+    margin-bottom: 10px;
+    color: var(--card-text-color);
+    font-weight: 700;
+}
+
+/* Top Right Navigation */
+.top-right-nav {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-card {
+    background: linear-gradient(145deg, #e5e5e5, #d5d5d5);
+    color: #333;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2), 
+                0 0 12px var(--glow-color-white), 
+                0 0 18px var(--glow-color-grey);
+}
+
+.nav-card:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3), 
+                0 0 20px var(--glow-color-white), 
+                0 0 30px var(--glow-color-grey);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    animation: fadeInModal 0.5s;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #ffffff, #e9e9e9);
+    color: var(--card-text-color);
+    margin: auto;
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.modal-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-content li {
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}

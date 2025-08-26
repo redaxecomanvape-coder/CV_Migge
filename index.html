@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIGGE TEGAR FALLAHI - Curriculum Vitae</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1 id="main-heading">
+            <span>M</span><span>I</span><span>G</span><span>G</span><span>E</span><span> </span><span>T</span><span>E</span><span>G</span><span>A</span><span>R</span><span> </span><span>F</span><span>A</span><span>L</span><span>L</span><span>A</span><span>H</span><span>I</span>
+        </h1>
+        <p>Developer</p>
+    </header>
+
+    <!-- Top Right Navigation Cards -->
+    <div class="top-right-nav">
+        <button class="nav-card" data-modal="profil-modal">Profil</button>
+        <button class="nav-card" data-modal="pendidikan-modal">Pendidikan</button>
+        <button class="nav-card" data-modal="keterampilan-modal">Keterampilan</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <section id="identitas" class="main-content">
+            <h2>Identitas Diri</h2>
+            <ul>
+                <li><strong>Nama:</strong> Migge Tegar Fallahi</li>
+                <li><strong>Email:</strong> redaxecomanvape@gmail.com</li>
+                <li><strong>Hobi:</strong> Bermain BasketBall</li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- Modal Pop-ups (Hidden by default) -->
+    <div id="profil-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Profil Singkat</h2>
+            <p>Saya adalah seorang developer dengan semangat untuk belajar dan menciptakan solusi teknologi yang inovatif. Saya memiliki pengalaman dalam pengembangan web dan selalu antusias untuk menghadapi tantangan baru.</p>
+        </div>
+    </div>
+
+    <div id="pendidikan-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Pendidikan</h2>
+            <ul>
+                <li>SD N 1 Sigaluh 2015-2021</li>
+                <li>MTsN 2 Banjarnegara 2021-2024</li>
+                <li>SMK N 1 Bawang 2024-2027</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="keterampilan-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Keterampilan</h2>
+            <ul>
+                <li>Design</li>
+                <li>3D</li>
+                <li>Web Developer</li>
+                <li>Gim</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navCards = document.querySelectorAll('.nav-card');
+            const modals = document.querySelectorAll('.modal');
+            const closeButtons = document.querySelectorAll('.close-button');
+
+            // Function to open a modal
+            function openModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if(modal) modal.style.display = 'flex';
+            }
+
+            // Function to close a modal
+            function closeModal(modal) {
+                if(modal) modal.style.display = 'none';
+            }
+
+            // Add click event to each nav card
+            navCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const modalId = card.getAttribute('data-modal');
+                    openModal(modalId);
+                });
+            });
+
+            // Add click event to each close button
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    closeModal(button.closest('.modal'));
+                });
+            });
+
+            // Add click event to close modal when clicking outside the content
+            modals.forEach(modal => {
+                modal.addEventListener('click', (event) => {
+                    if (event.target === modal) {
+                        closeModal(modal);
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
